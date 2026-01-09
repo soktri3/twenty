@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { IdentifyFieldMetadataCommand } from 'src/database/commands/upgrade-version-command/1-16/1-16-identify-field-metadata.command';
+import { MakeFieldMetadataUniversalIdentifierAndApplicationIdNotNullableMigrationCommand } from 'src/database/commands/upgrade-version-command/1-16/1-16-make-field-metadata-universal-identifier-and-application-id-not-nullable-migration.command';
 import { UpdateTaskOnDeleteActionCommand } from 'src/database/commands/upgrade-version-command/1-16/1-16-update-task-on-delete-action.command';
 import { ApplicationModule } from 'src/engine/core-modules/application/application.module';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
@@ -18,7 +19,15 @@ import { WorkspaceCacheModule } from 'src/engine/workspace-cache/workspace-cache
     FieldMetadataModule,
     ApplicationModule,
   ],
-  providers: [UpdateTaskOnDeleteActionCommand, IdentifyFieldMetadataCommand],
-  exports: [UpdateTaskOnDeleteActionCommand, IdentifyFieldMetadataCommand],
+  providers: [
+    UpdateTaskOnDeleteActionCommand,
+    IdentifyFieldMetadataCommand,
+    MakeFieldMetadataUniversalIdentifierAndApplicationIdNotNullableMigrationCommand,
+  ],
+  exports: [
+    UpdateTaskOnDeleteActionCommand,
+    IdentifyFieldMetadataCommand,
+    MakeFieldMetadataUniversalIdentifierAndApplicationIdNotNullableMigrationCommand,
+  ],
 })
 export class V1_16_UpgradeVersionCommandModule {}
